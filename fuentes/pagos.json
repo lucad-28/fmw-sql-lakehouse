@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "fuente_id": "pagos",
+  "descripcion": "Pagos con tarjeta del día anterior",
+  "responsable": "equipo-medios-pago",
+  "activo": true,
+  "origen": {
+    "conector": "gdrive",
+    "carpeta": "pagos"
+  },
+  "gpg": {
+    "secreto_llave": "gpg-demo-priv",
+    "secreto_passphrase": "gpg-demo-pass"
+  },
+  "trigger": "tr_diario_0600",
+  "objetos": [
+    {
+      "patron_archivo": "^pagos_(\\d{8})\\.csv\\.gpg$",
+      "formato": "csv",
+      "lectura": {
+        "sep": ";",
+        "header": true
+      },
+      "carga": "incremental",
+      "fecha": {
+        "grupo_regex": 1,
+        "columna": "fecha_proceso",
+        "formato": "%Y%m%d"
+      },
+      "tabla_bronce": "br_pagos",
+      "llave": [
+        "id_pago"
+      ],
+      "dac": [
+        "nro_tarjeta"
+      ],
+      "columnas": [
+        {
+          "nombre": "id_pago",
+          "tipo": "int"
+        },
+        {
+          "nombre": "nro_tarjeta",
+          "tipo": "string"
+        },
+        {
+          "nombre": "fecha_pago",
+          "tipo": "date"
+        },
+        {
+          "nombre": "canal",
+          "tipo": "string"
+        },
+        {
+          "nombre": "monto",
+          "tipo": "decimal"
+        },
+        {
+          "nombre": "moneda",
+          "tipo": "string"
+        }
+      ],
+      "calidad": [
+        {
+          "columna": "id_pago",
+          "regla": "not_null"
+        },
+        {
+          "columna": "id_pago",
+          "regla": "unique"
+        },
+        {
+          "columna": "nro_tarjeta",
+          "regla": "not_null"
+        },
+        {
+          "columna": "fecha_pago",
+          "regla": "not_null"
+        },
+        {
+          "columna": "canal",
+          "regla": "not_null"
+        },
+        {
+          "columna": "canal",
+          "regla": "regex",
+          "patron": "^(WEB|APP|AGENCIA)$"
+        },
+        {
+          "columna": "monto",
+          "regla": "not_null"
+        },
+        {
+          "columna": "moneda",
+          "regla": "not_null"
+        },
+        {
+          "columna": "moneda",
+          "regla": "regex",
+          "patron": "^(PEN|USD)$"
+        }
+      ]
+    }
+  ]
+}
