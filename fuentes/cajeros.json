@@ -37,7 +37,7 @@
         },
         {
           "nombre": "ubigeo",
-          "tipo": "int"
+          "tipo": "string"
         },
         {
           "nombre": "custodio_nombre",
@@ -45,7 +45,7 @@
         },
         {
           "nombre": "custodio_dni",
-          "tipo": "int"
+          "tipo": "string"
         }
       ],
       "calidad": [

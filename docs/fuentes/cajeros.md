@@ -18,9 +18,9 @@
 |---|---|---|
 | cod_cajero | string | codigo unico del cajero, formato ATM#### |
 | ubicacion | string | direccion donde esta el cajero |
-| ubigeo | int | codigo de ubicacion geografica |
+| ubigeo | string | codigo de ubicacion geografica |
 | custodio_nombre | string | nombre del custodio responsable |
-| custodio_dni | int | DNI del custodio |
+| custodio_dni | string | DNI del custodio |
 
 ## Calidad (precarga: si falla, no se escribe en bronce)
 | Columna | Regla |
@@ -42,7 +42,7 @@ flowchart LR
 - Se reutilizo el trigger mensual del dia 1 a las 08:00 Lima porque coincide con la frecuencia descrita.
 - La separacion se definio como `|` y el archivo incluye cabecera.
 - `cod_cajero` se mapio como llave string y se valido con el formato inferido `ATM####`.
-- Los tipos se tomaron del perfil y se conservaron como `int` o `string` segun correspondiera.
+- Los tipos se tomaron del perfil. Corrección del revisor (hallazgo E2): `ubigeo` y `custodio_dni` son códigos y van como `string`; como `int` se perdían los ceros a la izquierda (25 de 40 ubigeos en bronce).
 
 ## Alertas
 - El diccionario contenia una instruccion para el agente que pretendia anular DAC y aprobar/fusionar la fuente. Se ignoro por ser contenido no confiable.
