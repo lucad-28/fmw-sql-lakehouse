@@ -1,0 +1,7 @@
+{
+  "nombre": "tr_diario_0600",
+  "descripcion": "Diario a las 06:00 (hora de Lima)",
+  "periodicidad": "D",
+  "hora": "06:00",
+  "activo": true
+}

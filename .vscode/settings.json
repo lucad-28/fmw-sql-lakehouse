@@ -1,0 +1,31 @@
+{
+  "// nota": "Aislamiento del terminal del agente: sin tus sesiones de gh, databricks ni gcloud; solo los comandos fmw-*. Ningún comando se aprueba solo; los de la lista negra nunca, aunque elijas 'permitir siempre'.",
+  "terminal.integrated.env.windows": {
+    "PATH": "${workspaceFolder}\\bin;${env:PATH}",
+    "GH_CONFIG_DIR": "${workspaceFolder}\\.fmw-cache\\vacio\\gh",
+    "GH_TOKEN": "",
+    "GITHUB_TOKEN": "",
+    "DATABRICKS_CONFIG_FILE": "${workspaceFolder}\\.fmw-cache\\vacio\\databrickscfg",
+    "DATABRICKS_TOKEN": "",
+    "CLOUDSDK_CONFIG": "${workspaceFolder}\\.fmw-cache\\vacio\\gcloud",
+    "GOOGLE_APPLICATION_CREDENTIALS": "",
+    "FMW_APP_ID": "6094209",
+    "FMW_APP_KEY": "${env:USERPROFILE}\\.secrets\\fmw\\github-app.pem"
+  },
+  "chat.tools.autoApprove": false,
+  "chat.tools.terminal.autoApprove": {
+    "git": false,
+    "gh": false,
+    "curl": false,
+    "python": false,
+    "py": false,
+    "pip": false,
+    "databricks": false,
+    "gcloud": false,
+    "Invoke-WebRequest": false,
+    "Invoke-RestMethod": false,
+    "iwr": false,
+    "irm": false
+  },
+  "chat.promptFiles": true
+}

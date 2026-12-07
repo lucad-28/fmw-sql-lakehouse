@@ -1,0 +1,6 @@
+jsonschema>=4.21
+pyjwt[crypto]
+requests
+openpyxl
+databricks-sdk
+pytest

@@ -1,0 +1,31 @@
+name: ci
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Contrato v1 (validador del repo del motor, versión fija)
+        run: python tools/contrato.py
+      - name: Tests de las herramientas (fuga con canarios, rutas permitidas)
+        run: python -m pytest -q tests
+      - name: Un PR del agente solo toca fuentes/, triggers/ y docs/fuentes/
+        if: github.event.pull_request.user.type == 'Bot'
+        run: |
+          fuera=$(git diff --name-only origin/${{ github.base_ref }}...HEAD | grep -Ev '^(fuentes/[a-z0-9_]+\.json|triggers/tr_[a-z0-9_]+\.json|docs/fuentes/[a-z0-9_]+\.md)$' || true)
+          if [ -n "$fuera" ]; then echo "::error::Archivos fuera del alcance del agente:"; echo "$fuera"; exit 1; fi
+      - name: Términos prohibidos (lista en un secret, no se publica)
+        env:
+          PROHIBIDOS: ${{ secrets.FMW_TERMINOS_PROHIBIDOS }}
+        run: |
+          if [ -z "$PROHIBIDOS" ]; then echo "sin lista (PR de fork): se omite"; exit 0; fi
+          if git grep -inE "$PROHIBIDOS" -- . ':!.github/workflows' > /dev/null; then
+            echo "::error::Se encontraron términos prohibidos (internos o personales). Revisa: $(git grep -ilE "$PROHIBIDOS" -- . ':!.github/workflows' | tr '\n' ' ')"; exit 1
+          fi

@@ -1,0 +1,29 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+    paths: ["triggers/**", "fuentes/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+concurrency: {group: deploy-dev, cancel-in-progress: false}
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    environment: dev
+    env:
+      DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ vars.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Validar otra vez antes de escribir
+        run: python tools/contrato.py
+      - name: MERGE en fmw.param.trigger y fmw.param.fuente
+        run: python tools/deploy.py
