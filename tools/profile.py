@@ -23,6 +23,12 @@ def forma(v):
 def tipo(vals):
     if not vals:
         return "vacía"
+    if all(ENTERO.match(v) for v in vals):
+        # Códigos numéricos (ubigeo, DNI, RUC, teléfono): como entero perderían ceros a la izquierda o no son cantidades
+        if any(len(v) > 1 and v.startswith("0") for v in vals):
+            return "string (código con ceros a la izquierda)"
+        if len({len(v) for v in vals}) == 1 and len(vals[0]) >= 7:
+            return f"string (código numérico de longitud fija {len(vals[0])})"
     for nombre, rx in (("int", ENTERO), ("decimal", DECIMAL), ("date", FECHA)):
         if all(rx.match(v) for v in vals):
             return nombre
