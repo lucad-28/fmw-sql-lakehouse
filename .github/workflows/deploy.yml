@@ -25,5 +25,16 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Validar otra vez antes de escribir
         run: python tools/contrato.py
+      - name: Diagnóstico OAuth M2M (temporal; solo hash del secreto y código HTTP)
+        run: |
+          python - <<'EOF'
+          import hashlib, os, requests
+          s = os.environ["DATABRICKS_CLIENT_SECRET"]
+          print("secreto sha256[:12]:", hashlib.sha256(s.encode()).hexdigest()[:12], "len", len(s))
+          r = requests.post(os.environ["DATABRICKS_HOST"] + "/oidc/v1/token",
+                            data={"grant_type": "client_credentials", "scope": "all-apis"},
+                            auth=(os.environ["DATABRICKS_CLIENT_ID"], s), timeout=30)
+          print("token HTTP", r.status_code, "OK" if r.ok else r.text[:300])
+          EOF
       - name: MERGE en fmw.param.trigger y fmw.param.fuente
         run: python tools/deploy.py
