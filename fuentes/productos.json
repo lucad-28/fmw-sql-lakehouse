@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "fuente_id": "productos",
+  "descripcion": "Catálogo diario de productos",
+  "responsable": "equipo-productos",
+  "activo": true,
+  "origen": {
+    "conector": "gdrive",
+    "carpeta": "productos"
+  },
+  "trigger": "tr_diario_0600",
+  "objetos": [
+    {
+      "patron_archivo": "^productos\\.csv$",
+      "formato": "csv",
+      "lectura": {
+        "sep": ",",
+        "header": true
+      },
+      "carga": "full",
+      "tabla_bronce": "br_productos",
+      "llave": [
+        "cod_producto"
+      ],
+      "dac": [],
+      "columnas": [
+        {
+          "nombre": "cod_producto",
+          "tipo": "string"
+        },
+        {
+          "nombre": "nombre_producto",
+          "tipo": "string"
+        },
+        {
+          "nombre": "categoria",
+          "tipo": "string"
+        },
+        {
+          "nombre": "precio",
+          "tipo": "decimal"
+        },
+        {
+          "nombre": "activo",
+          "tipo": "boolean"
+        }
+      ],
+      "calidad": [
+        {
+          "columna": "cod_producto",
+          "regla": "not_null"
+        },
+        {
+          "columna": "cod_producto",
+          "regla": "unique"
+        },
+        {
+          "columna": "cod_producto",
+          "regla": "regex",
+          "patron": "^P\\d{4}$"
+        },
+        {
+          "columna": "nombre_producto",
+          "regla": "not_null"
+        },
+        {
+          "columna": "categoria",
+          "regla": "regex",
+          "patron": "^(ahorro|credito|inversion|seguro)$"
+        },
+        {
+          "columna": "activo",
+          "regla": "not_null"
+        }
+      ]
+    }
+  ]
+}
