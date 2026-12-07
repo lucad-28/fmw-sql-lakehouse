@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "fuente_id": "tipo_cambio",
+  "descripcion": "Tipo de cambio publicado por el proveedor externo",
+  "responsable": "equipo-tesoreria",
+  "activo": true,
+  "origen": {
+    "conector": "gdrive",
+    "carpeta": "tipo_cambio"
+  },
+  "trigger": "tr_ev_sin_horario",
+  "objetos": [
+    {
+      "patron_archivo": "^tipo_cambio_(\\d{8})\\.xlsx$",
+      "formato": "xlsx",
+      "lectura": {
+        "hoja": "tc",
+        "header": true
+      },
+      "carga": "incremental",
+      "fecha": {
+        "grupo_regex": 1,
+        "columna": "fecha_proceso",
+        "formato": "%Y%m%d"
+      },
+      "tabla_bronce": "br_tipo_cambio",
+      "llave": [
+        "moneda"
+      ],
+      "dac": [],
+      "columnas": [
+        {
+          "nombre": "moneda",
+          "tipo": "string"
+        },
+        {
+          "nombre": "compra",
+          "tipo": "decimal"
+        },
+        {
+          "nombre": "venta",
+          "tipo": "decimal"
+        }
+      ],
+      "calidad": [
+        {
+          "columna": "moneda",
+          "regla": "not_null"
+        },
+        {
+          "columna": "moneda",
+          "regla": "unique"
+        },
+        {
+          "columna": "compra",
+          "regla": "not_null"
+        },
+        {
+          "columna": "venta",
+          "regla": "not_null"
+        }
+      ]
+    }
+  ]
+}

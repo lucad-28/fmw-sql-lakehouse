@@ -1,0 +1,6 @@
+{
+  "nombre": "tr_ev_sin_horario",
+  "descripcion": "Cuando llega el archivo, sin horario fijo",
+  "periodicidad": "EV",
+  "activo": true
+}
