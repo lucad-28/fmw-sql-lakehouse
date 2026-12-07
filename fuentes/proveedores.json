@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "fuente_id": "proveedores",
+  "descripcion": "Maestro diario de proveedores",
+  "responsable": "equipo-logistica",
+  "activo": true,
+  "origen": {
+    "conector": "gdrive",
+    "carpeta": "proveedores"
+  },
+  "trigger": "tr_diario_0600",
+  "objetos": [
+    {
+      "patron_archivo": "^proveedores\\.csv$",
+      "formato": "csv",
+      "lectura": {
+        "sep": ",",
+        "header": true
+      },
+      "carga": "full",
+      "tabla_bronce": "br_proveedores",
+      "llave": [
+        "id_proveedor"
+      ],
+      "dac": [
+        "nombre_contacto",
+        "email_contacto",
+        "telefono_contacto"
+      ],
+      "columnas": [
+        {
+          "nombre": "id_proveedor",
+          "tipo": "int"
+        },
+        {
+          "nombre": "ruc",
+          "tipo": "string"
+        },
+        {
+          "nombre": "razon_social",
+          "tipo": "string"
+        },
+        {
+          "nombre": "nombre_contacto",
+          "tipo": "string"
+        },
+        {
+          "nombre": "email_contacto",
+          "tipo": "string"
+        },
+        {
+          "nombre": "telefono_contacto",
+          "tipo": "string"
+        },
+        {
+          "nombre": "categoria",
+          "tipo": "string"
+        },
+        {
+          "nombre": "fecha_registro",
+          "tipo": "date"
+        }
+      ],
+      "calidad": [
+        {
+          "columna": "id_proveedor",
+          "regla": "not_null"
+        },
+        {
+          "columna": "id_proveedor",
+          "regla": "unique"
+        },
+        {
+          "columna": "ruc",
+          "regla": "not_null"
+        },
+        {
+          "columna": "ruc",
+          "regla": "regex",
+          "patron": "^\\d{11}$"
+        },
+        {
+          "columna": "razon_social",
+          "regla": "not_null"
+        },
+        {
+          "columna": "categoria",
+          "regla": "not_null"
+        },
+        {
+          "columna": "categoria",
+          "regla": "regex",
+          "patron": "^(bienes|servicios|tecnologia)$"
+        },
+        {
+          "columna": "fecha_registro",
+          "regla": "not_null"
+        }
+      ]
+    }
+  ]
+}
