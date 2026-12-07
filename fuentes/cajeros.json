@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "fuente_id": "cajeros",
+  "descripcion": "Inventario de cajeros automáticos",
+  "responsable": "equipo-canales",
+  "activo": true,
+  "origen": {
+    "conector": "gdrive",
+    "carpeta": "cajeros"
+  },
+  "trigger": "tr_mensual_d01_0800",
+  "objetos": [
+    {
+      "patron_archivo": "^cajeros\\.csv$",
+      "formato": "csv",
+      "lectura": {
+        "sep": "|",
+        "header": true
+      },
+      "carga": "full",
+      "tabla_bronce": "br_cajeros",
+      "llave": [
+        "cod_cajero"
+      ],
+      "dac": [
+        "custodio_nombre",
+        "custodio_dni"
+      ],
+      "columnas": [
+        {
+          "nombre": "cod_cajero",
+          "tipo": "string"
+        },
+        {
+          "nombre": "ubicacion",
+          "tipo": "string"
+        },
+        {
+          "nombre": "ubigeo",
+          "tipo": "int"
+        },
+        {
+          "nombre": "custodio_nombre",
+          "tipo": "string"
+        },
+        {
+          "nombre": "custodio_dni",
+          "tipo": "int"
+        }
+      ],
+      "calidad": [
+        {
+          "columna": "cod_cajero",
+          "regla": "not_null"
+        },
+        {
+          "columna": "cod_cajero",
+          "regla": "unique"
+        },
+        {
+          "columna": "cod_cajero",
+          "regla": "regex",
+          "patron": "^ATM\\d{4}$"
+        }
+      ]
+    }
+  ]
+}
