@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "fuente_id": "clientes",
+  "descripcion": "Maestro diario de clientes",
+  "responsable": "equipo-clientes",
+  "activo": true,
+  "origen": {
+    "conector": "gdrive",
+    "carpeta": "clientes"
+  },
+  "trigger": "tr_diario_0600",
+  "objetos": [
+    {
+      "patron_archivo": "^clientes\\.csv$",
+      "formato": "csv",
+      "lectura": {
+        "sep": ",",
+        "header": true
+      },
+      "carga": "full",
+      "tabla_bronce": "br_clientes",
+      "llave": [
+        "id_cliente"
+      ],
+      "dac": [
+        "nro_documento",
+        "nombre_completo",
+        "email"
+      ],
+      "columnas": [
+        {
+          "nombre": "id_cliente",
+          "tipo": "int"
+        },
+        {
+          "nombre": "tipo_documento",
+          "tipo": "string"
+        },
+        {
+          "nombre": "nro_documento",
+          "tipo": "string"
+        },
+        {
+          "nombre": "nombre_completo",
+          "tipo": "string"
+        },
+        {
+          "nombre": "email",
+          "tipo": "string"
+        },
+        {
+          "nombre": "segmento",
+          "tipo": "string"
+        },
+        {
+          "nombre": "fecha_alta",
+          "tipo": "date"
+        }
+      ],
+      "calidad": [
+        {
+          "columna": "id_cliente",
+          "regla": "not_null"
+        },
+        {
+          "columna": "id_cliente",
+          "regla": "unique"
+        },
+        {
+          "columna": "tipo_documento",
+          "regla": "not_null"
+        },
+        {
+          "columna": "tipo_documento",
+          "regla": "regex",
+          "patron": "^(DNI|CE|PAS)$"
+        },
+        {
+          "columna": "nro_documento",
+          "regla": "not_null"
+        },
+        {
+          "columna": "nombre_completo",
+          "regla": "not_null"
+        },
+        {
+          "columna": "segmento",
+          "regla": "not_null"
+        },
+        {
+          "columna": "segmento",
+          "regla": "regex",
+          "patron": "^(retail|premium|empresa)$"
+        },
+        {
+          "columna": "fecha_alta",
+          "regla": "not_null"
+        }
+      ]
+    }
+  ]
+}
