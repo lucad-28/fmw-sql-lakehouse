@@ -15,6 +15,8 @@ tools/deploy.py           MERGE a fmw.param.* con procedencia (solo desde Action
 .github/copilot-instructions.md · .github/prompts/onboard.prompt.md   instrucciones y prompt del agente
 ```
 
+> **Evidencia del ensayo:** [`docs/evidencia.md`](docs/evidencia.md)
+
 ## Flujo y controles
 ```mermaid
 flowchart LR
