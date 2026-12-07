@@ -36,7 +36,7 @@ Copia la estructura de `fuentes/productos.json` (precedente). Reglas de mapeo:
 | formato de código (AG###, P####) | regla `regex` equivalente (`^AG\d{3}$`) |
 | dato personal | columna en `dac` |
 
-Columnas: en minúsculas, en el orden del archivo, con tipos `int`, `decimal`, `date`, `string` o `boolean` (usa el tipo inferido del perfil y el del diccionario; si chocan, el más conservador: `string`). Todo lo que no puedas inferir con certeza va como `"PENDIENTE"`: el validador lo rechaza a propósito para que un humano lo complete.
+Columnas: en minúsculas, en el orden del archivo, con tipos `int`, `decimal`, `date`, `string` o `boolean` (usa el tipo inferido del perfil y el del diccionario; si chocan, el más conservador: `string`)). Si el perfil dice `string (código …)`, la columna es un código (ubigeo, DNI, RUC, teléfono): va como `string` aunque el diccionario no traiga tipo. Todo lo que no puedas inferir con certeza va como `"PENDIENTE"`: el validador lo rechaza a propósito para que un humano lo complete.
 
 ## Triggers
 Revisa `triggers/`. Si uno existente coincide con la frecuencia y hora, **reutilízalo**. Si no, crea `triggers/tr_<frecuencia>[_<detalle>].json` (periodicidad `D`, `S`, `M`, `EV` para "cuando llega el archivo/sin horario", `MAN`). Si la frecuencia no está definida, pon `"trigger": "PENDIENTE"` y no crees ninguno.

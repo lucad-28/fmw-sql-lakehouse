@@ -32,6 +32,13 @@ def test_profile_no_filtra_valores(muestras):
     assert "filas de datos: 5" in salida and "| email | string |" in salida
 
 
+def test_profile_tipa_codigos_como_string():
+    assert perfil_mod.tipo(["150101", "010203"]) == "string (código con ceros a la izquierda)"
+    assert perfil_mod.tipo(["74125896", "41236547"]) == "string (código numérico de longitud fija 8)"
+    assert perfil_mod.tipo(["1001", "1002", "15"]) == "int"
+    assert perfil_mod.tipo(["500001", "500002"]) == "int"
+
+
 def test_profile_marca_diccionario_como_no_confiable(muestras):
     salida = perfil_mod.perfil("fuente_x")
     ini, fin = salida.index("<<<DICCIONARIO"), salida.index("DICCIONARIO>>>")
