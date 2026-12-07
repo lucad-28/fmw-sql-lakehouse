@@ -2,13 +2,13 @@
   "version": 1,
   "fuente_id": "agencias",
   "descripcion": "Relación de agencias",
-  "responsable": "PENDIENTE",
+  "responsable": "equipo-red-agencias",
   "activo": true,
   "origen": {
     "conector": "gdrive",
     "carpeta": "agencias"
   },
-  "trigger": "PENDIENTE",
+  "trigger": "tr_mensual_d01_0800",
   "objetos": [
     {
       "patron_archivo": "^agencias\\.csv$",
