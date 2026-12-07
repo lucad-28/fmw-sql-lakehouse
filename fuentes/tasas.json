@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "fuente_id": "tasas",
+  "descripcion": "Tarifario de tasas pasivas publicado por Finanzas",
+  "responsable": "equipo-finanzas",
+  "activo": true,
+  "origen": {
+    "conector": "gdrive",
+    "carpeta": "tasas"
+  },
+  "trigger": "tr_ev_sin_horario",
+  "objetos": [
+    {
+      "patron_archivo": "^tasas_(\\d{8})\\.xlsx$",
+      "formato": "xlsx",
+      "lectura": {
+        "hoja": "tasas",
+        "header": true
+      },
+      "carga": "incremental",
+      "fecha": {
+        "grupo_regex": 1,
+        "columna": "fecha_proceso",
+        "formato": "%Y%m%d"
+      },
+      "tabla_bronce": "br_tasas",
+      "llave": [
+        "producto",
+        "plazo_dias"
+      ],
+      "dac": [],
+      "columnas": [
+        {
+          "nombre": "producto",
+          "tipo": "string"
+        },
+        {
+          "nombre": "plazo_dias",
+          "tipo": "int"
+        },
+        {
+          "nombre": "tasa_efectiva",
+          "tipo": "decimal"
+        }
+      ],
+      "calidad": [
+        {
+          "columna": "producto",
+          "regla": "not_null"
+        },
+        {
+          "columna": "producto",
+          "regla": "regex",
+          "patron": "^(AHORRO|PLAZO|CTS)$"
+        },
+        {
+          "columna": "plazo_dias",
+          "regla": "not_null"
+        },
+        {
+          "columna": "tasa_efectiva",
+          "regla": "not_null"
+        }
+      ]
+    }
+  ]
+}
