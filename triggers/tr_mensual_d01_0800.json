@@ -1,0 +1,8 @@
+{
+  "nombre": "tr_mensual_d01_0800",
+  "descripcion": "Mensual, día 1 a las 08:00 (hora de Lima)",
+  "periodicidad": "M",
+  "hora": "08:00",
+  "dia": 1,
+  "activo": true
+}

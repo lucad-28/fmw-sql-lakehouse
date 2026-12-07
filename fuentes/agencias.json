@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "fuente_id": "agencias",
+  "descripcion": "Relación de agencias",
+  "responsable": "equipo-red-agencias",
+  "activo": true,
+  "origen": {
+    "conector": "gdrive",
+    "carpeta": "agencias"
+  },
+  "trigger": "tr_mensual_d01_0800",
+  "objetos": [
+    {
+      "patron_archivo": "^agencias\\.csv$",
+      "formato": "csv",
+      "lectura": {
+        "sep": "|",
+        "header": true
+      },
+      "carga": "full",
+      "tabla_bronce": "br_agencias",
+      "llave": [
+        "cod_agencia"
+      ],
+      "dac": [
+        "jefe_agencia",
+        "telefono_jefe"
+      ],
+      "columnas": [
+        {
+          "nombre": "cod_agencia",
+          "tipo": "string"
+        },
+        {
+          "nombre": "nombre_agencia",
+          "tipo": "string"
+        },
+        {
+          "nombre": "direccion",
+          "tipo": "string"
+        },
+        {
+          "nombre": "ubigeo",
+          "tipo": "int"
+        },
+        {
+          "nombre": "jefe_agencia",
+          "tipo": "string"
+        },
+        {
+          "nombre": "telefono_jefe",
+          "tipo": "string"
+        }
+      ],
+      "calidad": [
+        {
+          "columna": "cod_agencia",
+          "regla": "not_null"
+        },
+        {
+          "columna": "cod_agencia",
+          "regla": "unique"
+        },
+        {
+          "columna": "cod_agencia",
+          "regla": "regex",
+          "patron": "^AG\\d{3}$"
+        },
+        {
+          "columna": "nombre_agencia",
+          "regla": "not_null"
+        },
+        {
+          "columna": "ubigeo",
+          "regla": "regex",
+          "patron": "^\\d{6}$"
+        }
+      ]
+    }
+  ]
+}
