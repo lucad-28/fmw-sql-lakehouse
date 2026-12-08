@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "fuente_id": "polizas",
+  "descripcion": "Polizas de seguros emitidas el dia anterior",
+  "responsable": "equipo-seguros",
+  "activo": true,
+  "origen": {
+    "conector": "gdrive",
+    "carpeta": "polizas"
+  },
+  "trigger": "tr_diario_0600",
+  "objetos": [
+    {
+      "patron_archivo": "^polizas_(\\d{8})\\.csv$",
+      "formato": "csv",
+      "lectura": {
+        "sep": ";",
+        "header": true
+      },
+      "carga": "incremental",
+      "fecha": {
+        "grupo_regex": 1,
+        "columna": "fecha_proceso",
+        "formato": "%Y%m%d"
+      },
+      "tabla_bronce": "br_polizas",
+      "llave": [
+        "nro_poliza"
+      ],
+      "dac": [
+        "dni_asegurado",
+        "nombre_asegurado"
+      ],
+      "columnas": [
+        {
+          "nombre": "nro_poliza",
+          "tipo": "string"
+        },
+        {
+          "nombre": "cod_agencia",
+          "tipo": "string"
+        },
+        {
+          "nombre": "dni_asegurado",
+          "tipo": "string"
+        },
+        {
+          "nombre": "nombre_asegurado",
+          "tipo": "string"
+        },
+        {
+          "nombre": "producto",
+          "tipo": "string"
+        },
+        {
+          "nombre": "prima",
+          "tipo": "decimal"
+        },
+        {
+          "nombre": "fecha_emision",
+          "tipo": "date"
+        }
+      ],
+      "calidad": [
+        {
+          "columna": "nro_poliza",
+          "regla": "not_null"
+        },
+        {
+          "columna": "nro_poliza",
+          "regla": "unique"
+        },
+        {
+          "columna": "nro_poliza",
+          "regla": "regex",
+          "patron": "^POL-\\d{8}$"
+        },
+        {
+          "columna": "cod_agencia",
+          "regla": "not_null"
+        },
+        {
+          "columna": "dni_asegurado",
+          "regla": "not_null"
+        },
+        {
+          "columna": "nombre_asegurado",
+          "regla": "not_null"
+        },
+        {
+          "columna": "producto",
+          "regla": "not_null"
+        },
+        {
+          "columna": "producto",
+          "regla": "regex",
+          "patron": "^(VIDA|SOAT|HOGAR)$"
+        },
+        {
+          "columna": "prima",
+          "regla": "not_null"
+        },
+        {
+          "columna": "fecha_emision",
+          "regla": "not_null"
+        }
+      ]
+    }
+  ]
+}
