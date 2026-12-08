@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "fuente_id": "siniestros",
+  "descripcion": "Reclamos de siniestros de seguros",
+  "responsable": "equipo-siniestros",
+  "activo": true,
+  "origen": {
+    "conector": "gdrive",
+    "carpeta": "siniestros"
+  },
+  "trigger": "tr_ev_sin_horario",
+  "objetos": [
+    {
+      "patron_archivo": "^siniestros_(\\d{8})\\.xlsx$",
+      "formato": "xlsx",
+      "lectura": {
+        "hoja": "reclamos",
+        "header": true
+      },
+      "carga": "incremental",
+      "fecha": {
+        "grupo_regex": 1,
+        "columna": "fecha_proceso",
+        "formato": "%Y%m%d"
+      },
+      "tabla_bronce": "br_siniestros",
+      "llave": [
+        "id_siniestro"
+      ],
+      "dac": [
+        "nombre_reclamante",
+        "telefono_reclamante"
+      ],
+      "columnas": [
+        {
+          "nombre": "id_siniestro",
+          "tipo": "int"
+        },
+        {
+          "nombre": "nro_poliza",
+          "tipo": "string"
+        },
+        {
+          "nombre": "fecha_siniestro",
+          "tipo": "date"
+        },
+        {
+          "nombre": "tipo",
+          "tipo": "string"
+        },
+        {
+          "nombre": "monto_reclamado",
+          "tipo": "decimal"
+        },
+        {
+          "nombre": "nombre_reclamante",
+          "tipo": "string"
+        },
+        {
+          "nombre": "telefono_reclamante",
+          "tipo": "string"
+        },
+        {
+          "nombre": "estado",
+          "tipo": "string"
+        }
+      ],
+      "calidad": [
+        {
+          "columna": "id_siniestro",
+          "regla": "not_null"
+        },
+        {
+          "columna": "id_siniestro",
+          "regla": "unique"
+        },
+        {
+          "columna": "nro_poliza",
+          "regla": "not_null"
+        },
+        {
+          "columna": "nro_poliza",
+          "regla": "regex",
+          "patron": "^POL-\\d{8}$"
+        },
+        {
+          "columna": "fecha_siniestro",
+          "regla": "not_null"
+        },
+        {
+          "columna": "tipo",
+          "regla": "not_null"
+        },
+        {
+          "columna": "tipo",
+          "regla": "regex",
+          "patron": "^(ROBO|CHOQUE|INCENDIO|SALUD)$"
+        },
+        {
+          "columna": "monto_reclamado",
+          "regla": "not_null"
+        },
+        {
+          "columna": "nombre_reclamante",
+          "regla": "not_null"
+        },
+        {
+          "columna": "estado",
+          "regla": "not_null"
+        },
+        {
+          "columna": "estado",
+          "regla": "regex",
+          "patron": "^(ABIERTO|EN_EVALUACION|CERRADO)$"
+        }
+      ]
+    }
+  ]
+}
