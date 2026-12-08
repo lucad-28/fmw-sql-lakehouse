@@ -41,6 +41,20 @@ En `cajeros` la persona revisora aprobó `ubigeo` como entero: 25 de 40 ubigeos 
 
 Conclusión: la aprobación humana es necesaria pero no suficiente; hacen falta alertas automáticas (como la del perfil) que guíen la revisión.
 
+### Línea base manual (H3)
+
+El responsable parametrizó a mano una fuente nueva y equivalente (`polizas`: CSV diario incremental con fecha en el nombre, 2 columnas DAC y un código sin tipo en el diccionario), sin IA y usando las fuentes existentes como plantilla. Se midió con cronómetro y se puntuó con el mismo criterio que al agente. La fuente no se publicó: solo sirve de medición.
+
+| Tramo por fuente | Manual (H3) | Agente (E2) |
+|---|---|---|
+| Redactar parametría y documentación, validar | 16,8 min | 1,2 min |
+| Más revisión, merge y despliegue (medido en E2) | ~23 min | ~7,5 min |
+| Aciertos campo a campo | 33/35 (94,3 %) | 112/114 (98,2 %) |
+
+Al copiar `pagos` como plantilla, la parametría manual conservó el bloque `gpg` y el patrón `.csv.gpg` (el motor no habría encontrado los archivos) y usó una regex sin anclar. Ambas pasaron la validación: los errores que pasan la CI ocurren a mano y con el agente. Mejora propuesta para el validador: comprobar el patrón contra los archivos de muestra y exigir regex ancladas.
+
+La referencia de la empresa (~1 día por fuente) incluye fuentes reales y pruebas en develop; la comparación medida es la de esta tabla. Quien midió construyó el framework, así que el tiempo manual es optimista.
+
 ## Ensayo (E1)
 
 > **Ensayo.** Lo de esta sección lo ejecutó el equipo de construcción con aprobaciones de **ensayo** (cuenta `Allia-rll`, PRs con la etiqueta `ensayo`). No es evidencia de control humano; esa es la de E2.
