@@ -43,7 +43,7 @@ Conclusión: la aprobación humana es necesaria pero no suficiente; hacen falta 
 
 ### Línea base manual (H3)
 
-El responsable parametrizó a mano una fuente nueva y equivalente (`polizas`: CSV diario incremental con fecha en el nombre, 2 columnas DAC y un código sin tipo en el diccionario), sin IA y usando las fuentes existentes como plantilla. Se midió con cronómetro y se puntuó con el mismo criterio que al agente. La fuente no se publicó: solo sirve de medición.
+El responsable parametrizó a mano una fuente nueva y equivalente (`polizas`: CSV diario incremental con fecha en el nombre, 2 columnas DAC y un código sin tipo en el diccionario), sin IA y usando las fuentes existentes como plantilla. Se midió con cronómetro y se puntuó con el mismo criterio que al agente. La versión manual no se publicó; la fuente publicada es la del agente (ver abajo).
 
 | Tramo por fuente | Manual (H3) | Agente (E2) |
 |---|---|---|
@@ -54,6 +54,24 @@ El responsable parametrizó a mano una fuente nueva y equivalente (`polizas`: CS
 Al copiar `pagos` como plantilla, la parametría manual conservó el bloque `gpg` y el patrón `.csv.gpg` (el motor no habría encontrado los archivos) y usó una regex sin anclar. Ambas pasaron la validación: los errores que pasan la CI ocurren a mano y con el agente. Mejora propuesta para el validador: comprobar el patrón contra los archivos de muestra y exigir regex ancladas.
 
 La referencia de la empresa (~1 día por fuente) incluye fuentes reales y pruebas en develop; la comparación medida es la de esta tabla. Quien midió construyó el framework, así que el tiempo manual es optimista.
+
+### Repetición en el chat de VS Code
+
+La misma fuente `polizas`, con el agente desde el chat de Copilot en VS Code (`/onboard polizas`), modelo Auto: PR [#22](https://github.com/lucad-28/fmw-sql-lakehouse/pull/22) del bot, aprobado, fusionado y desplegado por `lucad-28`.
+
+| Indicador | Agente VS Code | Manual (H3) |
+|---|---|---|
+| Tiempo hasta el PR | 65 s | 16,8 min |
+| Aciertos campo a campo | 35/35 (100 %) | 33/35 (94,3 %) |
+| Valores DAC en JSON, documentación o PR | 0 | — |
+| Bronce | 60 filas en 2 archivos; `cod_agencia` string con sus ceros (60/60); DAC como sha2 | — |
+
+Hallazgos de la repetición:
+
+| Hallazgo | Corrección |
+|---|---|
+| VS Code 1.149 no lista prompt files; al migrarlo dejó cambios ajenos y `fmw-submit` se negó a mezclarlos en el PR (control correcto) | `/onboard` pasa a skill: [#21](https://github.com/lucad-28/fmw-sql-lakehouse/pull/21) |
+| El modo agente no aplica `terminal.integrated.env` de `.vscode/settings.json`: sin PATH, sin variables de la App y sin vaciar las sesiones de `gh`/`databricks` | `fmw-submit` fija sus variables: [#20](https://github.com/lucad-28/fmw-sql-lakehouse/pull/20). En VS Code el aislamiento efectivo es la aprobación de cada comando; queda pendiente un mecanismo que no dependa de esa configuración |
 
 ## Ensayo (E1)
 
