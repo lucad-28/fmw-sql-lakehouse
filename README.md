@@ -12,7 +12,7 @@ tools/profile.py          fmw-profile: diccionario + agregados de la muestra, nu
 tools/contrato.py         fmw-validate: descarga y ejecuta el validador del repo del motor (tag contrato-v1)
 tools/submit.py           fmw-submit: publica la propuesta como PR de la GitHub App del agente
 tools/deploy.py           MERGE a fmw.param.* con procedencia (solo desde Actions, environment dev)
-.github/copilot-instructions.md · .github/prompts/onboard.prompt.md   instrucciones y prompt del agente
+.github/copilot-instructions.md · .github/skills/onboard/SKILL.md   instrucciones y comando /onboard del agente
 ```
 
 > **Evidencia del ensayo:** [`docs/evidencia.md`](docs/evidencia.md)
